@@ -92,20 +92,24 @@ function renderStepContent(recipe) {
     .join("");
 }
 
-function renderStepSummaryNotice(recipe) {
-  if (!recipe.stepsAreAiSummary) return "";
+function renderInstructions(recipe) {
+  if (!recipe.stepsAreAiSummary) return renderStepContent(recipe);
   const originalLink = sourceLink(recipe.source);
+  if (!originalLink) {
+    return `<p class="muted">AI summary of the source instructions.</p>${renderStepContent(recipe)}`;
+  }
   return `
-    <p class="muted">AI summary of the source instructions.</p>
-    ${
-      originalLink
-        ? `<details class="instructions-source">
-            <summary>Compare with the original instructions</summary>
-            <p>The publisher's full instructions are available on their site:</p>
-            ${originalLink}
-          </details>`
-        : ""
-    }`;
+    <button class="instructions-toggle" type="button" aria-pressed="false" aria-controls="instruction-summary original-instructions">
+      Show original instructions
+    </button>
+    <div class="instructions-view" id="instruction-summary">
+      <p class="muted">AI summary of the source instructions.</p>
+      ${renderStepContent(recipe)}
+    </div>
+    <div class="instructions-view instructions-source" id="original-instructions" hidden>
+      <p>The publisher's original directions are available on their site:</p>
+      ${originalLink}
+    </div>`;
 }
 
 // AI-added labels get a distinct style so readers know how far to trust them.
@@ -306,8 +310,19 @@ function renderRecipe() {
       </section>
       <section>
         <h2>Steps</h2>
-        ${renderStepSummaryNotice(r)}
-      ${renderStepContent(r)}
+        <div class="instruction-content">${renderInstructions(r)}</div>
       </section>
     </div>`;
+  const instructionsToggle = main.querySelector(".instructions-toggle");
+  if (instructionsToggle) {
+    const summary = main.querySelector("#instruction-summary");
+    const instructionsPanel = main.querySelector("#original-instructions");
+    instructionsToggle.addEventListener("click", () => {
+      const showingOriginal = instructionsToggle.getAttribute("aria-pressed") === "true";
+      instructionsToggle.setAttribute("aria-pressed", String(!showingOriginal));
+      summary.hidden = !showingOriginal;
+      instructionsPanel.hidden = showingOriginal;
+      instructionsToggle.textContent = showingOriginal ? "Show original instructions" : "Show AI summary";
+    });
+  }
 }
