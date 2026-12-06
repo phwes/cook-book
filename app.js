@@ -97,6 +97,7 @@ function seededRandom(seed) {
 }
 
 function weekPlan(recipes, date) {
+  if (!recipes.length) return [];
   const { year, week } = isoWeek(date);
   const rand = seededRandom(year * 100 + week);
   // Sort first so reordering recipes.js doesn't reshuffle the plan.
@@ -112,7 +113,13 @@ function renderWeek() {
   const today = new Date();
   const todayIndex = (today.getDay() + 6) % 7; // JS weeks start on Sunday
   document.getElementById("week-label").textContent = `Week ${isoWeek(today).week}`;
-  document.getElementById("week-list").innerHTML = weekPlan(window.RECIPES, today)
+  const weekList = document.getElementById("week-list");
+  const plan = weekPlan(window.RECIPES, today);
+  if (!plan.length) {
+    weekList.innerHTML = `<li class="muted">No recipes yet.</li>`;
+    return;
+  }
+  weekList.innerHTML = plan
     .map(({ day, recipe }, i) => {
       const isToday = i === todayIndex;
       return `
@@ -159,7 +166,9 @@ function renderList() {
     }).sort((a, b) => a.title.localeCompare(b.title));
 
     document.getElementById("result-count").textContent = `${matches.length} of ${window.RECIPES.length} recipes`;
-    document.getElementById("recipe-list").innerHTML = matches.map((r) => recipeCard(r, "recipes")).join("");
+    document.getElementById("recipe-list").innerHTML = matches.length
+      ? matches.map((r) => recipeCard(r, "recipes")).join("")
+      : `<li class="muted">No recipes yet.</li>`;
   }
   update();
 }
