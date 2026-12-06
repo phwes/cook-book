@@ -211,6 +211,9 @@ button.chip[aria-pressed="true"] {
 .recipe-body h2 { margin-top: 32px; }
 .recipe-section + .recipe-section { margin-top: 20px; }
 .recipe-section h3 { margin: 0 0 10px; font-size: 1.05rem; }
+.instructions-source { margin-bottom: 16px; }
+.instructions-source summary { cursor: pointer; font-weight: 600; }
+.instructions-source p { margin: 8px 0; }
 .ingredients, .steps { padding-left: 20px; }
 .ingredients li, .steps li { margin-bottom: 8px; }
 

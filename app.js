@@ -92,6 +92,22 @@ function renderStepContent(recipe) {
     .join("");
 }
 
+function renderStepSummaryNotice(recipe) {
+  if (!recipe.stepsAreAiSummary) return "";
+  const originalLink = sourceLink(recipe.source);
+  return `
+    <p class="muted">AI summary of the source instructions.</p>
+    ${
+      originalLink
+        ? `<details class="instructions-source">
+            <summary>Compare with the original instructions</summary>
+            <p>The publisher's full instructions are available on their site:</p>
+            ${originalLink}
+          </details>`
+        : ""
+    }`;
+}
+
 // AI-added labels get a distinct style so readers know how far to trust them.
 function chips(recipe) {
   const ai = new Set(recipe.aiLabels || []);
@@ -290,6 +306,7 @@ function renderRecipe() {
       </section>
       <section>
         <h2>Steps</h2>
+        ${renderStepSummaryNotice(r)}
       ${renderStepContent(r)}
       </section>
     </div>`;

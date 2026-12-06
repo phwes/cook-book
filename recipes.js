@@ -18,6 +18,7 @@
 //   steps        optional flat list of strings
 //   ingredientSections optional [{ title, ingredients: [strings] }]
 //   stepSections      optional [{ title, steps: [strings] }]
+//   stepsAreAiSummary optional boolean identifying summarized instructions
 
 window.RECIPES = [
   {
@@ -75,30 +76,35 @@ window.RECIPES = [
         ],
       },
     ],
+    stepsAreAiSummary: true,
     stepSections: [
       {
         title: "Golden rice",
         steps: [
-          "Melt the butter in a lidded pot. Brown the small pasta pieces, then stir in the rice, garlic powder, onion powder, salt, and optional turmeric.",
-          "Add the broth and water. Bring to a rolling boil, cover, and simmer on low for 18 minutes. Remove from the heat and rest covered for 10 minutes, then fluff and season to taste.",
+          "If using spaghetti, break it into pieces about 1 cm long; fideo or orzo can be used as-is. Over medium heat, melt the butter in a pot with a tight-fitting lid. Add the pasta and toast for 3–5 minutes, stirring often, until it begins to puff and brown.",
+          "Stir in the dry rice, garlic powder, onion powder, salt, and optional turmeric. Toast for another 1–2 minutes, stirring to prevent scorching.",
+          "Add 560 ml liquid in total: 480 ml broth and 80 ml water, or use broth for all of it. Bring to a full rolling boil and keep it there for 60–90 seconds. Cover tightly, lower the heat, and simmer for 18 minutes.",
+          "Turn off the heat and leave covered for 10 minutes. Fluff the rice, taste, and adjust the seasoning. Add a little MSG if desired.",
         ],
       },
       {
         title: "Chile-lime chicken",
         steps: [
-          "Heat the oven to 205°C. Mix the oil, lime juice, garlic powder, onion powder, chili powder, paprika, and oregano; coat the chicken and roast on a sheet pan for 20–25 minutes, until cooked through.",
-          "Pour the measured water onto the hot pan to loosen the browned juices. Chop or shred the chicken and toss it with the pan juices.",
+          "While the rice cooks, heat the oven to 205°C. Mix the oil, lime juice, garlic powder, onion powder, chili powder, paprika, oregano, and salt. Coat the chicken evenly.",
+          "Lightly oil a sheet pan and arrange the thighs smooth-side down. Roast for 20–25 minutes, until cooked through.",
+          "After removing the pan from the oven, pour 60 ml water around the chicken and leave it for about 5 minutes to loosen the browned juices. Chop or shred the chicken into bite-sized pieces and toss it with the juices on the pan.",
         ],
       },
       {
         title: "Broccolini",
         steps: [
-          "Cover the broccolini with water in a microwave-safe bowl and steam for 1.5–2 minutes. Drain, then season with lemon juice, salt, and pepper.",
+          "Cut the tops into florets and slice the stems diagonally into thin pieces. Put them in a microwave-safe bowl with 30 ml water and cover with a plate.",
+          "Microwave for 90–120 seconds. Drain, then season with lemon juice, salt, and pepper.",
         ],
       },
       {
         title: "Meal prep",
-        steps: ["Divide the chicken, rice, and broccolini into five portions."],
+        steps: ["Divide the chicken, rice, and broccolini evenly into five portions. Refrigerate and use within five days."],
       },
     ],
   },
