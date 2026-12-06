@@ -55,6 +55,43 @@ function recipeCard(r, from) {
     </li>`;
 }
 
+function recipeIngredients(recipe) {
+  if (recipe.ingredientSections) {
+    return recipe.ingredientSections.flatMap((section) => section.ingredients);
+  }
+  return recipe.ingredients || [];
+}
+
+function renderIngredientContent(recipe) {
+  if (!recipe.ingredientSections) {
+    return `<ul class="ingredients">${(recipe.ingredients || []).map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>`;
+  }
+  return recipe.ingredientSections
+    .map(
+      (section) => `
+        <div class="recipe-section">
+          <h3>${escapeHtml(section.title)}</h3>
+          <ul class="ingredients">${section.ingredients.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+        </div>`
+    )
+    .join("");
+}
+
+function renderStepContent(recipe) {
+  if (!recipe.stepSections) {
+    return `<ol class="steps">${(recipe.steps || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`;
+  }
+  return recipe.stepSections
+    .map(
+      (section) => `
+        <div class="recipe-section">
+          <h3>${escapeHtml(section.title)}</h3>
+          <ol class="steps">${section.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+        </div>`
+    )
+    .join("");
+}
+
 // AI-added labels get a distinct style so readers know how far to trust them.
 function chips(recipe) {
   const ai = new Set(recipe.aiLabels || []);
@@ -161,7 +198,8 @@ function renderList() {
       const hasText =
         !query ||
         r.title.toLowerCase().includes(query) ||
-        r.ingredients.some((i) => i.toLowerCase().includes(query));
+        recipeIngredients(r).some((i) => i.toLowerCase().includes(query)) ||
+        (r.ingredientSections || []).some((section) => section.title.toLowerCase().includes(query));
       return hasLabels && hasText;
     }).sort((a, b) => a.title.localeCompare(b.title));
 
@@ -248,11 +286,11 @@ function renderRecipe() {
     <div class="recipe-body">
       <section>
         <h2>Ingredients</h2>
-        <ul class="ingredients">${r.ingredients.map((i) => `<li>${escapeHtml(i)}</li>`).join("")}</ul>
+      ${renderIngredientContent(r)}
       </section>
       <section>
         <h2>Steps</h2>
-        <ol class="steps">${r.steps.map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>
+      ${renderStepContent(r)}
       </section>
     </div>`;
 }

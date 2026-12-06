@@ -209,6 +209,8 @@ button.chip[aria-pressed="true"] {
   gap: 32px;
 }
 .recipe-body h2 { margin-top: 32px; }
+.recipe-section + .recipe-section { margin-top: 20px; }
+.recipe-section h3 { margin: 0 0 10px; font-size: 1.05rem; }
 .ingredients, .steps { padding-left: 20px; }
 .ingredients li, .steps li { margin-bottom: 8px; }
 
