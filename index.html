@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cookbook</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="site-header">
+    <a href="index.html" class="brand">Cookbook</a>
+    <nav class="nav">
+      <a href="#recipes" data-view="recipes">All recipes</a>
+      <a href="#seasonal" data-view="seasonal">Seasonal menu</a>
+      <a href="#week" data-view="week">Weekly menu</a>
+    </nav>
+  </header>
+
+  <main>
+    <section id="view-recipes" hidden>
+      <h2>All recipes</h2>
+      <div class="controls">
+        <input id="search" type="search" placeholder="Search by name or ingredient…" aria-label="Search recipes">
+        <div id="tag-filters" class="chips" aria-label="Filter by tag"></div>
+      </div>
+      <p class="legend"><span class="chip">from source</span><span class="chip chip-ai">added by AI</span></p>
+      <p id="result-count" class="muted"></p>
+      <ul id="recipe-list" class="grid"></ul>
+    </section>
+
+    <section id="view-seasonal" hidden>
+      <h2>Seasonal menu</h2>
+      <p class="muted">Recipes that make the most of fresh produce in each season.</p>
+      <div id="season-tabs" class="chips" aria-label="Choose season"></div>
+      <p class="legend"><span class="chip">from source</span><span class="chip chip-ai">added by AI</span></p>
+      <ul id="season-list" class="grid"></ul>
+    </section>
+
+    <section id="view-week" hidden>
+      <div class="section-head">
+        <h2>Weekly menu</h2>
+        <span id="week-label" class="muted"></span>
+      </div>
+      <ol id="week-list" class="week"></ol>
+    </section>
+  </main>
+
+  <script src="recipes.js"></script>
+  <script src="app.js"></script>
+  <script>renderIndex();</script>
+</body>
+</html>
