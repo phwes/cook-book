@@ -211,20 +211,6 @@ button.chip[aria-pressed="true"] {
 .recipe-body h2 { margin-top: 32px; }
 .recipe-section + .recipe-section { margin-top: 20px; }
 .recipe-section h3 { margin: 0 0 10px; font-size: 1.05rem; }
-.instructions-toggle {
-  margin-bottom: 12px;
-  padding: 6px 12px;
-  color: var(--accent);
-  background: var(--accent-soft);
-  border: 1px solid var(--border);
-  border-radius: var(--radius);
-  font: inherit;
-  cursor: pointer;
-}
-.instructions-toggle:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
-.instructions-source { margin-bottom: 16px; }
-.instructions-view[hidden] { display: none; }
-.instructions-source p { margin: 8px 0; }
 .ingredients, .steps { padding-left: 20px; }
 .ingredients li, .steps li { margin-bottom: 8px; }
 

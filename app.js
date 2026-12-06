@@ -77,11 +77,8 @@ function renderIngredientContent(recipe) {
     .join("");
 }
 
-function renderStepContent(recipe) {
-  if (!recipe.stepSections) {
-    return `<ol class="steps">${(recipe.steps || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`;
-  }
-  return recipe.stepSections
+function renderStepSections(sections) {
+  return sections
     .map(
       (section) => `
         <div class="recipe-section">
@@ -92,24 +89,18 @@ function renderStepContent(recipe) {
     .join("");
 }
 
-function renderInstructions(recipe) {
-  if (!recipe.stepsAreAiSummary) return renderStepContent(recipe);
-  const originalLink = sourceLink(recipe.source);
-  if (!originalLink) {
-    return `<p class="muted">AI summary of the source instructions.</p>${renderStepContent(recipe)}`;
+function renderStepContent(recipe) {
+  if (!recipe.stepSections) {
+    return `<ol class="steps">${(recipe.steps || []).map((s) => `<li>${escapeHtml(s)}</li>`).join("")}</ol>`;
   }
-  return `
-    <button class="instructions-toggle" type="button" aria-pressed="false" aria-controls="instruction-summary original-instructions">
-      Show original instructions
-    </button>
-    <div class="instructions-view" id="instruction-summary">
-      <p class="muted">AI summary of the source instructions.</p>
-      ${renderStepContent(recipe)}
-    </div>
-    <div class="instructions-view instructions-source" id="original-instructions" hidden>
-      <p>The publisher's original directions are available on their site:</p>
-      ${originalLink}
-    </div>`;
+  return renderStepSections(recipe.stepSections);
+}
+
+function renderInstructions(recipe) {
+  const summaryLabel = recipe.stepsAreAiSummary
+    ? `<p class="muted">AI summary of the source instructions.</p>`
+    : "";
+  return `${summaryLabel}${renderStepContent(recipe)}`;
 }
 
 // AI-added labels get a distinct style so readers know how far to trust them.
@@ -313,16 +304,4 @@ function renderRecipe() {
         <div class="instruction-content">${renderInstructions(r)}</div>
       </section>
     </div>`;
-  const instructionsToggle = main.querySelector(".instructions-toggle");
-  if (instructionsToggle) {
-    const summary = main.querySelector("#instruction-summary");
-    const instructionsPanel = main.querySelector("#original-instructions");
-    instructionsToggle.addEventListener("click", () => {
-      const showingOriginal = instructionsToggle.getAttribute("aria-pressed") === "true";
-      instructionsToggle.setAttribute("aria-pressed", String(!showingOriginal));
-      summary.hidden = !showingOriginal;
-      instructionsPanel.hidden = showingOriginal;
-      instructionsToggle.textContent = showingOriginal ? "Show original instructions" : "Show AI summary";
-    });
-  }
 }
